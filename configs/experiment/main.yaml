@@ -1,0 +1,44 @@
+name: main
+output_dir: runs/main
+device: auto
+model:
+  variant: student
+  state_dims: [32, 24, 16]
+  blocks: [2, 3, 2]
+  patch_kernel: 7
+  patch_stride: 4
+  use_hierarchy: true
+  use_gate: true
+teacher:
+  variant: teacher
+  state_dims: [64, 48, 32]
+  blocks: [2, 3, 2]
+data:
+  source: synthetic
+  modality: histology
+  in_channels: 3
+  image_size: 224
+  num_classes: 4
+  num_samples: 512
+  batch_size: 32
+train:
+  phase: distill
+  epochs: 50
+  distill: true
+  lr: 0.0003
+  weight_decay: 0.05
+  warmup_ratio: 0.1
+  grad_clip: 1.0
+  temperature: 4.0
+  alpha: 1.0
+  beta: 1.0
+  gamma: 0.5
+  lam: 0.1
+  seed: 0
+quant:
+  enabled: true
+  calibration_images: 500
+  qat_epochs: 10
+edge:
+  platform: jetson_nano
+  gflops: 0.21

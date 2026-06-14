@@ -1,0 +1,5 @@
+variant: teacher
+state_dims: [64, 48, 32]
+blocks: [2, 3, 2]
+use_hierarchy: true
+use_gate: true

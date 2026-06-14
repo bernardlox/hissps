@@ -1,0 +1,9 @@
+source: synthetic
+modality: histology
+in_channels: 3
+image_size: 224
+num_classes: 4
+num_samples: 512
+batch_size: 32
+boundary_strength: 3.0
+folds: 5

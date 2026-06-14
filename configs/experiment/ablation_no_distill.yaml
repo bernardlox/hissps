@@ -1,0 +1,20 @@
+name: ablation_no_distill
+output_dir: runs/ablation_no_distill
+device: auto
+model:
+  variant: student
+  state_dims: [32, 24, 16]
+  use_hierarchy: true
+  use_gate: true
+data:
+  source: synthetic
+  modality: histology
+  in_channels: 3
+  image_size: 224
+  num_classes: 4
+  batch_size: 32
+train:
+  distill: false
+edge:
+  platform: jetson_nano
+  gflops: 0.21

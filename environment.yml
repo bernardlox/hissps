@@ -1,0 +1,13 @@
+name: hissps
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pytorch>=2.2
+  - numpy>=1.26
+  - pyyaml>=6.0
+  - pip
+  - pip:
+      - pyrallis>=0.3
+      - onnx>=1.15

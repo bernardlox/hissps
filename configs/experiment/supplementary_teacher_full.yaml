@@ -1,0 +1,22 @@
+name: supplementary_teacher_full
+output_dir: runs/supplementary_teacher_full
+device: auto
+model:
+  variant: teacher
+  state_dims: [64, 48, 32]
+  blocks: [2, 3, 2]
+  use_hierarchy: true
+  use_gate: true
+data:
+  source: synthetic
+  modality: histology
+  in_channels: 3
+  image_size: 224
+  num_classes: 4
+  batch_size: 32
+train:
+  phase: teacher_pretrain
+  distill: false
+edge:
+  platform: jetson_nano
+  gflops: 0.86

@@ -1,0 +1,9 @@
+source: synthetic
+modality: radiograph
+in_channels: 1
+image_size: 224
+num_classes: 2
+num_samples: 512
+batch_size: 32
+boundary_strength: 3.0
+folds: 10

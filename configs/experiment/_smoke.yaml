@@ -1,0 +1,32 @@
+name: smoke
+output_dir: runs/smoke
+device: cpu
+model:
+  variant: student
+  state_dims: [8, 6, 4]
+  blocks: [1, 1, 1]
+  use_hierarchy: true
+  use_gate: true
+teacher:
+  variant: teacher
+  state_dims: [8, 6, 4]
+  blocks: [1, 1, 1]
+data:
+  source: synthetic
+  modality: histology
+  in_channels: 3
+  image_size: 32
+  num_classes: 4
+  num_samples: 16
+  batch_size: 8
+train:
+  phase: distill
+  epochs: 1
+  max_steps: 2
+  distill: true
+  seed: 0
+quant:
+  enabled: true
+edge:
+  platform: jetson_nano
+  gflops: 0.21

@@ -1,0 +1,24 @@
+name: supplementary_figshare
+output_dir: runs/supplementary_figshare
+device: auto
+model:
+  variant: student
+  state_dims: [32, 24, 16]
+  patch_kernel: 16
+  patch_stride: 16
+  in_channels: 1
+  num_classes: 9
+  use_hierarchy: true
+  use_gate: true
+data:
+  source: synthetic
+  modality: radiograph
+  in_channels: 1
+  image_size: 224
+  num_classes: 9
+  batch_size: 32
+train:
+  distill: true
+edge:
+  platform: jetson_nano
+  gflops: 0.21
